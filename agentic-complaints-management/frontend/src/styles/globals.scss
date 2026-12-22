@@ -1,0 +1,232 @@
+@import '@carbon/styles/css/styles.css';
+
+:root {
+  --crb-navy: #0f172a;
+  --crb-blue: #0f62fe;
+  --crb-blue-dark: #0043ce;
+  --crb-surface: #f4f7fb;
+  --crb-border: #e2e8f0;
+  --crb-text-primary: #1e293b;
+  --crb-text-secondary: #64748b;
+  --crb-success: #198038;
+  --crb-warning: #f1c21b;
+  --crb-danger: #da1e28;
+  --crb-purple: #8a3ffc;
+}
+
+body {
+  margin: 0;
+  padding: 0;
+  font-family: 'IBM Plex Sans', -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
+  background-color: var(--crb-surface);
+  color: var(--crb-text-primary);
+  -webkit-font-smoothing: antialiased;
+}
+
+.crb-app-container {
+  display: flex;
+  flex-direction: column;
+  min-height: 100vh;
+}
+
+.crb-navbar {
+  background-color: var(--crb-navy);
+  color: #ffffff;
+  height: 56px;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 0 24px;
+  box-shadow: 0 2px 6px rgba(0,0,0,0.15);
+  position: sticky;
+  top: 0;
+  z-index: 1000;
+}
+
+.crb-brand {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  font-weight: 600;
+  font-size: 16px;
+  letter-spacing: 0.5px;
+}
+
+.crb-brand-badge {
+  background: var(--crb-blue);
+  color: #fff;
+  padding: 2px 8px;
+  border-radius: 4px;
+  font-size: 11px;
+  font-weight: 700;
+  text-transform: uppercase;
+}
+
+.crb-nav-links {
+  display: flex;
+  gap: 8px;
+}
+
+.crb-nav-link {
+  color: #cbd5e1;
+  text-decoration: none;
+  padding: 8px 14px;
+  border-radius: 4px;
+  font-size: 14px;
+  font-weight: 500;
+  transition: all 0.2s ease;
+}
+
+.crb-nav-link:hover, .crb-nav-link.active {
+  color: #ffffff;
+  background-color: rgba(255, 255, 255, 0.12);
+}
+
+.crb-nav-link.active {
+  border-bottom: 2px solid var(--crb-blue);
+}
+
+.crb-main-content {
+  flex: 1;
+  padding: 24px 32px;
+  max-width: 1600px;
+  width: 100%;
+  box-sizing: border-box;
+  margin: 0 auto;
+}
+
+.crb-page-header {
+  margin-bottom: 24px;
+  display: flex;
+  justify-content: space-between;
+  align-items: flex-start;
+}
+
+.crb-page-title {
+  font-size: 24px;
+  font-weight: 600;
+  margin: 0 0 4px 0;
+  color: var(--crb-navy);
+}
+
+.crb-page-subtitle {
+  font-size: 14px;
+  color: var(--crb-text-secondary);
+  margin: 0;
+}
+
+/* Metric KPI Card Grid */
+.crb-kpi-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+  gap: 16px;
+  margin-bottom: 24px;
+}
+
+.crb-kpi-card {
+  background: #ffffff;
+  border: 1px solid var(--crb-border);
+  border-radius: 8px;
+  padding: 18px 20px;
+  box-shadow: 0 1px 3px rgba(0,0,0,0.05);
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+  transition: transform 0.15s ease;
+}
+
+.crb-kpi-card:hover {
+  transform: translateY(-2px);
+  box-shadow: 0 4px 8px rgba(0,0,0,0.08);
+}
+
+.crb-kpi-label {
+  font-size: 13px;
+  color: var(--crb-text-secondary);
+  font-weight: 500;
+}
+
+.crb-kpi-value {
+  font-size: 28px;
+  font-weight: 700;
+  color: var(--crb-navy);
+  margin: 8px 0;
+}
+
+.crb-kpi-subtext {
+  font-size: 12px;
+  font-weight: 500;
+}
+
+/* Badges & Tags */
+.badge-p1 {
+  background-color: #ffd7d9;
+  color: #ba1b23;
+  padding: 3px 8px;
+  border-radius: 12px;
+  font-weight: 600;
+  font-size: 11px;
+}
+.badge-p2 {
+  background-color: #fef08a;
+  color: #854d0e;
+  padding: 3px 8px;
+  border-radius: 12px;
+  font-weight: 600;
+  font-size: 11px;
+}
+.badge-p3 {
+  background-color: #e0e7ff;
+  color: #3730a3;
+  padding: 3px 8px;
+  border-radius: 12px;
+  font-weight: 600;
+  font-size: 11px;
+}
+
+.badge-vulnerable {
+  background-color: #fae8ff;
+  color: #86198f;
+  padding: 3px 8px;
+  border-radius: 12px;
+  font-weight: 600;
+  font-size: 11px;
+  border: 1px solid #f0abfc;
+}
+
+.badge-status-resolved {
+  background-color: #dcfce7;
+  color: #166534;
+  padding: 3px 8px;
+  border-radius: 12px;
+  font-weight: 600;
+  font-size: 11px;
+}
+
+.badge-status-pending {
+  background-color: #ffedd5;
+  color: #9a3412;
+  padding: 3px 8px;
+  border-radius: 12px;
+  font-weight: 600;
+  font-size: 11px;
+}
+
+/* Carbon Table Customizations */
+.crb-card-panel {
+  background: #ffffff;
+  border: 1px solid var(--crb-border);
+  border-radius: 8px;
+  padding: 20px;
+  margin-bottom: 24px;
+  box-shadow: 0 1px 3px rgba(0,0,0,0.05);
+}
+
+/* Multi-Agent Stepper Visualizer */
+.crb-agent-step {
+  border-left: 3px solid var(--crb-blue);
+  padding: 12px 16px;
+  margin-bottom: 12px;
+  background: #f8fafc;
+  border-radius: 0 6px 6px 0;
+}

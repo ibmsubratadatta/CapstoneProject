@@ -1,0 +1,35 @@
+{
+  "contractName": "TriageAgentOutputContract",
+  "version": "1.0.0",
+  "schema": {
+    "type": "object",
+    "required": [
+      "complaintId",
+      "category",
+      "subCategory",
+      "product",
+      "sentiment",
+      "priority",
+      "slaTargetHours",
+      "isVulnerable",
+      "vulnerabilityReasons",
+      "recommendedTeam",
+      "confidenceScore",
+      "triageSummary"
+    ],
+    "properties": {
+      "complaintId": {"type": "string"},
+      "category": {"type": "string", "enum": ["PAYMENTS", "CARD_SERVICES", "ACCOUNTS_FEES", "MORTGAGES_LOANS", "DIGITAL_BANKING", "SERVICE_STAFF"]},
+      "subCategory": {"type": "string"},
+      "product": {"type": "string"},
+      "sentiment": {"type": "string", "enum": ["POSITIVE", "NEUTRAL", "FRUSTRATED", "ANGRY", "DISTRESSED"]},
+      "priority": {"type": "string", "enum": ["P1", "P2", "P3"]},
+      "slaTargetHours": {"type": "integer"},
+      "isVulnerable": {"type": "boolean"},
+      "vulnerabilityReasons": {"type": "array", "items": {"type": "string"}},
+      "recommendedTeam": {"type": "string"},
+      "confidenceScore": {"type": "number", "minimum": 0.0, "maximum": 1.0},
+      "triageSummary": {"type": "string"}
+    }
+  }
+}

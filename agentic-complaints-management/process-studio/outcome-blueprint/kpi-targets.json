@@ -1,0 +1,40 @@
+{
+  "kpiTargets": [
+    {
+      "metric": "First-Level Misrouting Rate",
+      "baseline": 0.40,
+      "target": 0.02,
+      "improvement": "95% reduction in misrouted complaints"
+    },
+    {
+      "metric": "Average Resolution Time (Standard P2)",
+      "baselineDays": 8.5,
+      "targetHours": 24,
+      "improvement": "88% faster resolution"
+    },
+    {
+      "metric": "Analyst Evidence Gathering Time",
+      "baselineMinutes": 45,
+      "targetSeconds": 2.5,
+      "improvement": "99% automated evidence harvest"
+    },
+    {
+      "metric": "Average Handling Cost per Complaint",
+      "baselineGbp": 48.00,
+      "targetGbp": 11.50,
+      "improvement": "76% operational cost reduction"
+    },
+    {
+      "metric": "Vulnerable Customer Identification Accuracy",
+      "baseline": 0.72,
+      "target": 0.99,
+      "improvement": "Zero unreviewed vulnerable cases via deterministic HITL"
+    },
+    {
+      "metric": "FCA Regulatory Breach Exposure",
+      "baselineGbp": 12000000.00,
+      "targetGbp": 0.00,
+      "improvement": "100% DISP statutory compliance"
+    }
+  ]
+}

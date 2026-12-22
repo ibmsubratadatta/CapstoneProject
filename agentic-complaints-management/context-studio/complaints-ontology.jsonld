@@ -1,0 +1,159 @@
+{
+  "@context": {
+    "rdf": "http://www.w3.org/1999/02/22-rdf-syntax-ns#",
+    "rdfs": "http://www.w3.org/2000/01/rdf-schema#",
+    "xsd": "http://www.w3.org/2001/XMLSchema#",
+    "crb": "https://clearview.bank/ontology/complaints#",
+    "fca": "https://fca.org.uk/handbook/disp#",
+    "owl": "http://www.w3.org/2002/07/owl#"
+  },
+  "@graph": [
+    {
+      "@id": "crb:Bank",
+      "@type": "rdfs:Class",
+      "rdfs:label": "Bank",
+      "rdfs:comment": "Regulated banking institution operating complaint management.",
+      "properties": ["legalName", "regulatoryRegistrationNumber", "aum", "customerCount", "branchCount", "jurisdiction"]
+    },
+    {
+      "@id": "crb:Customer",
+      "@type": "rdfs:Class",
+      "rdfs:label": "Customer",
+      "rdfs:comment": "An individual or SME holding banking relationships with Clearview Retail Bank.",
+      "properties": ["customerId", "fullName", "email", "phone", "postcode", "segment", "tenureYears", "isVulnerable", "kycStatus", "dateOfBirth"]
+    },
+    {
+      "@id": "crb:CustomerSegment",
+      "@type": "rdfs:Class",
+      "rdfs:label": "CustomerSegment",
+      "rdfs:comment": "Market segmentation defining customer service tiers and treatment paths.",
+      "properties": ["segmentCode", "segmentName", "tierLevel", "dedicatedManagerAssigned"]
+    },
+    {
+      "@id": "crb:VulnerabilityIndicator",
+      "@type": "rdfs:Class",
+      "rdfs:label": "VulnerabilityIndicator",
+      "rdfs:comment": "Specific vulnerability driver under FCA Consumer Duty FG21/1 guidance.",
+      "properties": ["indicatorId", "driverCategory", "description", "severityLevel", "requiresHumanReview", "supportAdjustmentsRequired"]
+    },
+    {
+      "@id": "crb:Account",
+      "@type": "rdfs:Class",
+      "rdfs:label": "Account",
+      "rdfs:comment": "Customer banking product instance holding funds or credit facilities.",
+      "properties": ["accountNumber", "sortCode", "accountType", "currency", "currentBalance", "availableBalance", "accountStatus", "openedDate"]
+    },
+    {
+      "@id": "crb:BankingProduct",
+      "@type": "rdfs:Class",
+      "rdfs:label": "BankingProduct",
+      "rdfs:comment": "Clearview Retail Bank product line subject to complaint logging.",
+      "properties": ["productCode", "productName", "productFamily", "governingDivision", "termsVersion"]
+    },
+    {
+      "@id": "crb:Complaint",
+      "@type": "rdfs:Class",
+      "rdfs:label": "Complaint",
+      "rdfs:comment": "Any oral or written expression of dissatisfaction by or on behalf of an eligible complainant.",
+      "properties": ["complaintId", "referenceNumber", "submittedAt", "receivedChannel", "narrative", "category", "subCategory", "priority", "status", "targetResolutionDate", "slaDeadline", "isVulnerableComplainant", "requiresHumanApproval", "assignedTeam"]
+    },
+    {
+      "@id": "crb:ComplaintCategory",
+      "@type": "rdfs:Class",
+      "rdfs:label": "ComplaintCategory",
+      "rdfs:comment": "Standardized DISP complaint classification hierarchy.",
+      "properties": ["categoryCode", "categoryName", "parentCategory", "defaultSlaHours", "defaultRoutingTeam", "fcaReturnCategory"]
+    },
+    {
+      "@id": "crb:ComplaintChannel",
+      "@type": "rdfs:Class",
+      "rdfs:label": "ComplaintChannel",
+      "rdfs:comment": "Intake medium through which the complaint entered the organization.",
+      "properties": ["channelCode", "channelName", "isDigital", "averageResponseTimeMin", "metadataSchema"]
+    },
+    {
+      "@id": "crb:Transaction",
+      "@type": "rdfs:Class",
+      "rdfs:label": "Transaction",
+      "rdfs:comment": "Financial ledger entry relevant to the customer dispute or investigation.",
+      "properties": ["transactionId", "accountNumber", "timestamp", "amount", "currency", "transactionType", "merchantName", "merchantCategoryCode", "terminalId", "status", "isDisputed"]
+    },
+    {
+      "@id": "crb:CardDispute",
+      "@type": "rdfs:Class",
+      "rdfs:label": "CardDispute",
+      "rdfs:comment": "Specific card scheme dispute record for ATM, POS, or online fraud/chargeback.",
+      "properties": ["disputeId", "cardLast4", "claimReason", "schemeNetwork", "chargebackStatus", "disputeAmount", "provisionalCreditIssued"]
+    },
+    {
+      "@id": "crb:Evidence",
+      "@type": "rdfs:Class",
+      "rdfs:label": "Evidence",
+      "rdfs:comment": "Structured evidentiary artifact gathered from bank systems to support liability assessment.",
+      "properties": ["evidenceId", "complaintId", "evidenceType", "sourceSystem", "payload", "harvestedAt", "harvestedByAgent", "hashSignature", "verified"]
+    },
+    {
+      "@id": "crb:Investigation",
+      "@type": "rdfs:Class",
+      "rdfs:label": "Investigation",
+      "rdfs:comment": "Comprehensive inquiry lifecycle tracking facts, liability, and evidence synthesis.",
+      "properties": ["investigationId", "complaintId", "startedAt", "completedAt", "findingsSummary", "liabilityConclusion", "liabilityRationale", "confidenceScore"]
+    },
+    {
+      "@id": "crb:RegulatoryRule",
+      "@type": "rdfs:Class",
+      "rdfs:label": "RegulatoryRule",
+      "rdfs:comment": "Binding legal/statutory provision under FCA Handbook, DISP, or Consumer Duty.",
+      "properties": ["ruleId", "regulator", "handbookModule", "clauseReference", "ruleTitle", "description", "statutoryLimitDays", "remedyGuidance"]
+    },
+    {
+      "@id": "crb:InternalPolicy",
+      "@type": "rdfs:Class",
+      "rdfs:label": "InternalPolicy",
+      "rdfs:comment": "Clearview Retail Bank operational policy guiding complaint remediation.",
+      "properties": ["policyId", "policyTitle", "ownerDepartment", "effectiveDate", "version", "redressCalculationFormula", "approvalThresholdGbp"]
+    },
+    {
+      "@id": "crb:Redress",
+      "@type": "rdfs:Class",
+      "rdfs:label": "Redress",
+      "rdfs:comment": "Financial or non-financial remediation offered to resolve customer detriment.",
+      "properties": ["redressId", "complaintId", "directLossAmount", "consequentialLossAmount", "distressAndInconvenienceAmount", "totalRedressAmount", "isGoodwill", "exceedsAuthorityThreshold", "requiresSupervisorSignoff"]
+    },
+    {
+      "@id": "crb:SLA",
+      "@type": "rdfs:Class",
+      "rdfs:label": "SLA",
+      "rdfs:comment": "Service level target governing complaint investigation and resolution phases.",
+      "properties": ["slaId", "priorityLevel", "targetHours", "warningThresholdHours", "srcEligibleDays", "statutoryBreachHours", "escalationRecipients"]
+    },
+    {
+      "@id": "crb:Agent",
+      "@type": "rdfs:Class",
+      "rdfs:label": "Agent",
+      "rdfs:comment": "Autonomous specialized AI agent operating within the complaints management pipeline.",
+      "properties": ["agentId", "agentName", "role", "version", "systemPromptHash", "supportedTools", "modelEndpoint"]
+    },
+    {
+      "@id": "crb:Approval",
+      "@type": "rdfs:Class",
+      "rdfs:label": "Approval",
+      "rdfs:comment": "Human supervisor governance decision over agent recommendations.",
+      "properties": ["approvalId", "complaintId", "decision", "approverUserId", "approverRole", "approvedAt", "justification", "adjustedRedressAmount", "mandatoryTriggerReason"]
+    },
+    {
+      "@id": "crb:Resolution",
+      "@type": "rdfs:Class",
+      "rdfs:label": "Resolution",
+      "rdfs:comment": "Final determined outcome communicated to the complainant.",
+      "properties": ["resolutionId", "complaintId", "outcomeType", "customerLetterText", "fosReferralIncluded", "srcDelivered", "closedAt", "dispatchedVia"]
+    },
+    {
+      "@id": "crb:AuditEvent",
+      "@type": "rdfs:Class",
+      "rdfs:label": "AuditEvent",
+      "rdfs:comment": "Immutable chronological audit record of all agent, tool, policy, and human actions.",
+      "properties": ["eventId", "complaintId", "timestamp", "eventType", "actor", "actorType", "actionTaken", "inputSnapshot", "outputSnapshot", "durationMs", "integrityHash"]
+    }
+  ]
+}

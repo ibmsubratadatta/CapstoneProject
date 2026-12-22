@@ -1,0 +1,54 @@
+{
+  "screens": [
+    {
+      "id": "SCR-DASHBOARD",
+      "route": "/dashboard",
+      "title": "Supervisor & Operations Dashboard",
+      "dataSources": [
+        "GET /api/v1/metrics/kpi-summary",
+        "GET /api/v1/complaints/urgent-queue"
+      ],
+      "actions": ["FilterByDate", "ExportReport", "ViewUrgentCase"]
+    },
+    {
+      "id": "SCR-REGISTRY",
+      "route": "/complaints",
+      "title": "Complaint Management Registry",
+      "dataSources": [
+        "GET /api/v1/complaints",
+        "GET /api/v1/complaints/{id}"
+      ],
+      "actions": ["SearchComplaints", "FilterByCategory", "SubmitNewComplaint", "TriggerProcessing"]
+    },
+    {
+      "id": "SCR-MONITOR",
+      "route": "/agents/monitor",
+      "title": "Real-Time Agent Execution Monitor",
+      "dataSources": [
+        "GET /api/v1/agents/execution-trace/{complaintId}",
+        "WS /api/v1/agents/stream/{complaintId}"
+      ],
+      "actions": ["PausePipeline", "ReplayStep", "ViewContextReferences"]
+    },
+    {
+      "id": "SCR-REVIEW",
+      "route": "/review",
+      "title": "Human-in-the-Loop Review & Approval Panel",
+      "dataSources": [
+        "GET /api/v1/review/pending-queue",
+        "GET /api/v1/review/{id}"
+      ],
+      "actions": ["ApproveResolution", "OverrideRedress", "RequestReInvestigation", "EscalateToSpecialist"]
+    },
+    {
+      "id": "SCR-AUDIT",
+      "route": "/audit",
+      "title": "Compliance Audit Trail & Timeline",
+      "dataSources": [
+        "GET /api/v1/audit/events",
+        "GET /api/v1/audit/complaint/{id}"
+      ],
+      "actions": ["VerifyIntegrityHash", "ExportAuditPackage"]
+    }
+  ]
+}

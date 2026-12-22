@@ -1,0 +1,40 @@
+{
+  "contractName": "DraftAgentOutputContract",
+  "version": "1.0.0",
+  "schema": {
+    "type": "object",
+    "required": [
+      "complaintId",
+      "resolutionType",
+      "customerLetter",
+      "fcaNoticeIncluded",
+      "fosRightsIncluded",
+      "redressOfferedGbp",
+      "internalAuditPackage",
+      "requiresSupervisorSignoff",
+      "draftGeneratedAt"
+    ],
+    "properties": {
+      "complaintId": {"type": "string"},
+      "resolutionType": {"type": "string", "enum": ["SUMMARY_RESOLUTION_COMMUNICATION", "FINAL_RESPONSE_LETTER", "HOLDING_LETTER", "REJECTION_LETTER"]},
+      "customerLetter": {
+        "type": "object",
+        "required": ["salutation", "executiveSummary", "investigationFindings", "redressDetails", "nextSteps", "fullLetterText"],
+        "properties": {
+          "salutation": {"type": "string"},
+          "executiveSummary": {"type": "string"},
+          "investigationFindings": {"type": "string"},
+          "redressDetails": {"type": "string"},
+          "nextSteps": {"type": "string"},
+          "fullLetterText": {"type": "string"}
+        }
+      },
+      "fcaNoticeIncluded": {"type": "boolean"},
+      "fosRightsIncluded": {"type": "boolean"},
+      "redressOfferedGbp": {"type": "number"},
+      "internalAuditPackage": {"type": "object"},
+      "requiresSupervisorSignoff": {"type": "boolean"},
+      "draftGeneratedAt": {"type": "string", "format": "date-time"}
+    }
+  }
+}

@@ -1,0 +1,47 @@
+{
+  "contractName": "OrchestratorExecutionContract",
+  "version": "1.0.0",
+  "schema": {
+    "type": "object",
+    "required": [
+      "complaintId",
+      "currentState",
+      "pipelineStatus",
+      "stepTelemetry",
+      "guardrailEvaluation",
+      "humanApprovalStatus",
+      "totalExecutionDurationMs",
+      "auditTrailSnapshot"
+    ],
+    "properties": {
+      "complaintId": {"type": "string"},
+      "currentState": {"type": "string", "enum": ["INTAKE", "TRIAGED", "EVIDENCE_GATHERED", "POLICY_EVALUATED", "DRAFTED", "PENDING_APPROVAL", "ESCALATED", "RESOLVED", "CLOSED"]},
+      "pipelineStatus": {"type": "string", "enum": ["RUNNING", "COMPLETED", "WAITING_APPROVAL", "FAILED", "ESCALATED"]},
+      "stepTelemetry": {
+        "type": "array",
+        "items": {
+          "type": "object",
+          "properties": {
+            "stepName": {"type": "string"},
+            "agentName": {"type": "string"},
+            "status": {"type": "string"},
+            "durationMs": {"type": "number"},
+            "confidenceScore": {"type": "number"}
+          }
+        }
+      },
+      "guardrailEvaluation": {
+        "type": "object",
+        "properties": {
+          "vulnerabilityTriggered": {"type": "boolean"},
+          "redressThresholdExceeded": {"type": "boolean"},
+          "legalThreatEscalated": {"type": "boolean"},
+          "lowConfidenceTriggered": {"type": "boolean"}
+        }
+      },
+      "humanApprovalStatus": {"type": "object"},
+      "totalExecutionDurationMs": {"type": "number"},
+      "auditTrailSnapshot": {"type": "array", "items": {"type": "object"}}
+    }
+  }
+}

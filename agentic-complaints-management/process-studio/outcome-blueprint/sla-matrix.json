@@ -1,0 +1,37 @@
+{
+  "slaMatrix": {
+    "P1": {
+      "priority": "P1",
+      "label": "Urgent / Vulnerable / Legal Escalation",
+      "targetResolutionHours": 4,
+      "warningThresholdHours": 2,
+      "escalationChannel": "VCCU & Executive Complaints Team",
+      "srcEligible": false,
+      "statutoryDays": 56
+    },
+    "P2": {
+      "priority": "P2",
+      "label": "Standard Financial Detriment",
+      "targetResolutionHours": 24,
+      "warningThresholdHours": 18,
+      "escalationChannel": "Complaints Operations Team Lead",
+      "srcEligible": true,
+      "statutoryDays": 56
+    },
+    "P3": {
+      "priority": "P3",
+      "label": "Informational / Service Feedback",
+      "targetResolutionHours": 72,
+      "warningThresholdHours": 48,
+      "escalationChannel": "Service Quality Queue",
+      "srcEligible": true,
+      "statutoryDays": 56
+    }
+  },
+  "regulatoryThresholds": {
+    "srcMaxBusinessDays": 3,
+    "frlMaxCalendarDays": 56,
+    "frlWarningDay": 45,
+    "frlExecutiveEscalationDay": 50
+  }
+}

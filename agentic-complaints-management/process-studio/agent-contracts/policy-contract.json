@@ -1,0 +1,40 @@
+{
+  "contractName": "PolicyAgentOutputContract",
+  "version": "1.0.0",
+  "schema": {
+    "type": "object",
+    "required": [
+      "complaintId",
+      "liabilityOutcome",
+      "liabilityRationale",
+      "matchedPolicies",
+      "fcaClausesCited",
+      "redressBreakdown",
+      "requiresHumanApproval",
+      "approvalReasons",
+      "confidenceScore",
+      "policyAssessmentSummary"
+    ],
+    "properties": {
+      "complaintId": {"type": "string"},
+      "liabilityOutcome": {"type": "string", "enum": ["FULL_BANK_LIABILITY", "PARTIAL_LIABILITY", "ZERO_LIABILITY", "UNRESOLVED_DISPUTE"]},
+      "liabilityRationale": {"type": "string"},
+      "matchedPolicies": {"type": "array", "items": {"type": "string"}},
+      "fcaClausesCited": {"type": "array", "items": {"type": "string"}},
+      "redressBreakdown": {
+        "type": "object",
+        "required": ["directLoss", "consequentialLoss", "distressAndInconvenience", "totalRedress"],
+        "properties": {
+          "directLoss": {"type": "number"},
+          "consequentialLoss": {"type": "number"},
+          "distressAndInconvenience": {"type": "number"},
+          "totalRedress": {"type": "number"}
+        }
+      },
+      "requiresHumanApproval": {"type": "boolean"},
+      "approvalReasons": {"type": "array", "items": {"type": "string"}},
+      "confidenceScore": {"type": "number", "minimum": 0.0, "maximum": 1.0},
+      "policyAssessmentSummary": {"type": "string"}
+    }
+  }
+}

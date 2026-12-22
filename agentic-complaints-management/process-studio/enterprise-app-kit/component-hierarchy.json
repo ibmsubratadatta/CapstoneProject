@@ -1,0 +1,34 @@
+{
+  "application": "Agentic Complaints Management",
+  "designSystem": "@carbon/react v1.x",
+  "componentTree": {
+    "RootShell": {
+      "header": "Header, HeaderName, HeaderGlobalBar, HeaderGlobalAction",
+      "sideNav": "SideNav, SideNavItems, SideNavLink, SideNavMenu",
+      "content": "Content"
+    },
+    "SupervisorDashboard": {
+      "kpiRow": "Grid, Column, Tile, MetricTile",
+      "chartSection": "Grid, Column, CarbonChartTile (Bar, Donut, Line)",
+      "urgentQueue": "DataTable, TableContainer, TableToolbar, TableHead, TableBody, TableRow, TableCell, Tag"
+    },
+    "ComplaintRegistry": {
+      "toolbar": "TableToolbar, TableToolbarSearch, TableToolbarContent, Button, Dropdown",
+      "table": "DataTable, Table, TableHead, TableRow, TableHeader, TableBody, TableCell, Tag, Pagination",
+      "detailDrawer": "Modal, Tabs, TabList, Tab, TabPanels, TabPanel, Accordion, AccordionItem, CodeSnippet"
+    },
+    "AgentMonitor": {
+      "pipelineStepper": "ProgressIndicator, ProgressStep",
+      "agentDetails": "Tile, Accordion, AccordionItem, CodeSnippet, Tag, StatusIcon",
+      "knowledgeReferencePanel": "Tile, StructuredList, StructuredListHead, StructuredListBody, StructuredListRow, StructuredListCell"
+    },
+    "HumanReviewPanel": {
+      "caseOverview": "Tile, Grid, Column, InlineNotification",
+      "comparisonView": "Tile, CodeSnippet, TextArea, NumberInput",
+      "actionControls": "ButtonSet, Button (Primary, Danger, Secondary, Ghost), Modal"
+    },
+    "AuditTrail": {
+      "eventTimeline": "StructuredList, Tag, CodeSnippet, Search, DatePicker"
+    }
+  }
+}

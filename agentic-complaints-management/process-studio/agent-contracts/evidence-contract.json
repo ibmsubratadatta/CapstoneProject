@@ -1,0 +1,33 @@
+{
+  "contractName": "EvidenceAgentOutputContract",
+  "version": "1.0.0",
+  "schema": {
+    "type": "object",
+    "required": [
+      "complaintId",
+      "customerId",
+      "customerProfile",
+      "accountDetails",
+      "relevantTransactions",
+      "disputeRecords",
+      "crmInteractions",
+      "evidenceGaps",
+      "evidenceHarvestedAt",
+      "integrityHash",
+      "evidenceSummary"
+    ],
+    "properties": {
+      "complaintId": {"type": "string"},
+      "customerId": {"type": "string"},
+      "customerProfile": {"type": "object"},
+      "accountDetails": {"type": "object"},
+      "relevantTransactions": {"type": "array", "items": {"type": "object"}},
+      "disputeRecords": {"type": "array", "items": {"type": "object"}},
+      "crmInteractions": {"type": "array", "items": {"type": "object"}},
+      "evidenceGaps": {"type": "array", "items": {"type": "string"}},
+      "evidenceHarvestedAt": {"type": "string", "format": "date-time"},
+      "integrityHash": {"type": "string"},
+      "evidenceSummary": {"type": "string"}
+    }
+  }
+}
